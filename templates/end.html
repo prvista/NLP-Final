@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Over</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- BASE SETTINGS (Consistent with other pages) --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #e0f7fa 0%, #f0f4f8 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* --- ANIMATED BACKGROUND --- */
+        .background-shapes {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none; overflow: hidden;
+        }
+        .shape {
+            position: absolute; bottom: -50px;
+            color: rgba(76, 175, 80, 0.15);
+            font-weight: 900;
+            animation: floatUp linear infinite;
+        }
+        /* Specific floaters for the result screen */
+        .shape:nth-child(1) { left: 15%; font-size: 4rem; animation-duration: 7s; }
+        .shape:nth-child(2) { left: 70%; font-size: 2rem; animation-duration: 10s; animation-delay: 2s; }
+        .shape:nth-child(3) { left: 40%; font-size: 5rem; animation-duration: 12s; animation-delay: 1s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- RESULT CARD UI --- */
+        .end-container {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.95); /* Slightly more opaque to pop */
+            backdrop-filter: blur(10px);
+            padding: 50px 70px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            text-align: center;
+            border: 2px solid white;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy entrance */
+            max-width: 500px;
+            width: 90%;
+        }
+
+        /* --- TROPHY & TITLE --- */
+        .trophy-icon {
+            font-size: 5rem;
+            display: block;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite ease-in-out;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- SCORE DISPLAY --- */
+        .score-label {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .final-score-box {
+            background: #e8f5e9;
+            color: #2e7d32;
+            font-size: 3rem;
+            font-weight: 600;
+            padding: 15px 30px;
+            border-radius: 20px;
+            border: 2px dashed #4CAF50;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        .total-text {
+            font-size: 1.5rem;
+            color: #81c784;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px 0;
+            font-size: 1.2rem;
+            font-family: 'Fredoka', sans-serif;
+            text-decoration: none;
+            color: white;
+            border-radius: 50px;
+            transition: all 0.1s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        /* Primary Action (Play Again) - Green */
+        .btn-primary {
+            background: #4CAF50;
+            box-shadow: 0 5px 0 #2E7D32;
+        }
+        .btn-primary:hover { background: #55c55a; transform: translateY(-2px); box-shadow: 0 7px 0 #2E7D32; }
+        .btn-primary:active { transform: translateY(3px); box-shadow: 0 0 0 #2E7D32; }
+
+        /* Secondary Action (Menu) - Blue */
+        .btn-secondary {
+            background: #2196F3;
+            box-shadow: 0 5px 0 #0D47A1;
+        }
+        .btn-secondary:hover { background: #42a5f5; transform: translateY(-2px); box-shadow: 0 7px 0 #0D47A1; }
+        .btn-secondary:active { transform: translateY(3px); box-shadow: 0 0 0 #0D47A1; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="background-shapes">
+        <div class="shape">Done!</div>
+        <div class="shape">100%</div>
+        <div class="shape">NLP</div>
+    </div>
+
+    <div class="end-container">
+        <span class="trophy-icon">🏆</span>
+        
+        <h1>Game Over!</h1>
+        <p class="score-label">Final Score</p>
+        
+        <div class="final-score-box">
+            {{ score }} <span class="total-text">/ {{ total }}</span>
+        </div>
+
+        <div class="btn-group">
+            <a href="{{ url_for('start') }}" class="btn btn-primary">↺ Play Again</a>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">🏠 Main Menu</a>
+        </div>
+    </div>
+
+</body>
+</html>
